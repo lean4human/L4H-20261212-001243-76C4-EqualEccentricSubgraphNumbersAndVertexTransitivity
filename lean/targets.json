@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001243-76C4-EqualEccentricSubgraphNumbersAndVertexTransitivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $v,u\\in V(G)$, let $f_G(v,u)$ be the number of connected subgraphs of $G$ containing both $v$ and $u$. The eccentric subgraph number of $v$ is\n$$\n\\varepsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u).\n$$\nLet $C(G)$ be the set of all vertices where $\\varepsilon_G$ attains its maximum. If $C(G)=V(G)$, must $G$ be vertex-transitive? In other words, for every pair $v,w\\in V(G)$, must there exist an automorphism $\\sigma$ of $G$ with $\\sigma(v)=w$?",
+          "title": "Does equality of eccentric subgraph numbers imply vertex transitivity?",
+          "value": "The question asks whether equality of all eccentric subgraph numbers determines vertex transitivity among finite simple connected graphs."
+        },
+        "zh": {
+          "statement": "对 $v,u\\in V(G)$，记 $f_G(v,u)$ 为 $G$ 中同时包含 $v$ 和 $u$ 的连通子图数。顶点 $v$ 的偏心子图数定义为\n$$\n\\varepsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u).\n$$\n记 $C(G)$ 为偏心子图数达到最大值的全体顶点所成的集合。若 $C(G)=V(G)$，则 $G$ 是否顶点传递？也就是说，对任意 $v,w\\in V(G)$，是否都存在一个图自同构 $\\sigma$ 使 $\\sigma(v)=w$？",
+          "title": "偏心子图数相等的图是否顶点传递？",
+          "value": "本题询问有限简单连通图中各顶点的偏心子图数相等是否蕴含顶点传递性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Section Three dot Three. Question Three dot Thirty-Five on page eleven and Definition Three dot Twenty-Nine on page ten.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra defined the eccentric subgraph number and posed the converse to their vertex-transitivity theorem.",
+        "revision": "5bcb41b0d4abbdb1b21b4b2d58d7a971c59ed7d1",
+        "sha256": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913"
+      },
+      "state": "preparing",
+      "target_digest": "010e0afbe7fd87a3f9def1d488b373d339e0983d058d18232e086a4a25a85270"
+    }
+  }
 }
