@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶图不满足连通性。单点图属于量化域，而且其唯一顶点对允许重合。",
+      "clause": "graph-domain",
+      "conclusion": "定理目标在每个满足图类条件的宿主中询问全体顶点最大化是否推出顶点传递。",
+      "definitions": "有限标准顶点集规定有限性，简单图的邻接关系对称且无环，图的连通性按 Mathlib 的定义表达。",
+      "dependencies": "论文第一节规定图类。Lean 以标准有限类型与 Mathlib 的简单图和连通性定义实现这一范围。",
+      "hypotheses": "图须满足连通性才进入后续命题，符合论文第一节的全局约定和问题三点三十五的措辞。",
+      "nonvacuity": "单点简单图是有限、简单、连通而无向的具体例子，并满足相同偏心子图数的假设。",
+      "quantifiers": "先量化所有自然数阶数，再量化该阶数上的所有简单图。任意有限图可沿顶点双射重标号到该表示。",
+      "scope_and_credit": "此图类来自 Pandey 与 Patra 的论文约定，覆盖所有有限阶数和符合条件的图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两点相同时，两个成员条件等价于要求包含这个共同顶点。符合条件的单顶点子图也参与计数。",
+      "clause": "pair-count",
+      "conclusion": "双点计数为每个固定的第一顶点和每个第二顶点提供一个自然数，作为偏心子图数的输入。",
+      "definitions": "连通子图由实际顶点集与边集区分。满足连通与两项成员条件的子图类型的自然数基数给出该计数。",
+      "dependencies": "定义三点二十九给出双点计数，定理三点三十四的证明分别映射子图的顶点和边，支持所选计数对象。",
+      "hypotheses": "计数在原宿主图中进行。连接性的约束作用于被计数的子图，两个被指定的顶点都须在该子图内。",
+      "nonvacuity": "有限宿主图的子图集合有限。宿主图整体连通并包含每对指定顶点，因此每个计数至少为一。",
+      "quantifiers": "对任意给定的两个宿主图顶点，计数遍历所有包含两点且连通的子图。",
+      "scope_and_credit": "这是 Pandey 与 Patra 在定义三点二十九采用的双点子图计数，随后用于问题三点三十五。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点连通子图在指定两点都等于该顶点时计入。两点不同时，至少要有这两个顶点。",
+      "clause": "diagonal-and-edge-choices",
+      "conclusion": "对角线上的双点计数是包含共同顶点的连通子图数，并保留各个允许的实际顶点及边选择。",
+      "definitions": "两个点为同一点时，重复的成员条件没有增加限制。子图保留边数据，同顶点集的不同边选择可分别计数。",
+      "dependencies": "定义三点二十九允许第二个顶点取顶点全集中的任何元素，定理三点三十四的映射分别保留顶点和边。",
+      "hypotheses": "子图仍须连通，并且须包含被指定的全部顶点。重合的两点只要求包含那个顶点。",
+      "nonvacuity": "每个顶点的单顶点子图给出对角线计数的实例。整个宿主同时为任意两点的计数提供实例。",
+      "quantifiers": "对角线顶点对属于双点函数的定义域。计数对每个指定顶点对遍历全部满足条件的实际子图。",
+      "scope_and_credit": "这项解释落实原作者的双点计数定义。即使在对角线上计数，后续假设仍然使用对第二点取最小值后的参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角线计数属于取最小值的范围。单点图中该范围只含唯一子图所给出的计数一。",
+      "clause": "eccentric-minimum",
+      "conclusion": "每个顶点的偏心子图数等于该顶点和任意第二点的双点计数中最小的值。",
+      "definitions": "固定第一参数后取双点计数的自然数值域。其下确界是该非空集合的最小元素。",
+      "dependencies": "论文定义三点二十九给出最小值。Lean 中的函数值域正是该定义的全部候选计数。",
+      "hypotheses": "宿主图连通且非空，使每个固定顶点都有第二参数可供选取。定义使用全体顶点给出的值。",
+      "nonvacuity": "固定点自身可以作第二点，所以取值范围可取到值。每个候选计数又都有整张连通图作为实例。",
+      "quantifiers": "第一点固定，第二点遍历同一有限顶点集的每个顶点，包括与第一点相同的顶点。",
+      "scope_and_credit": "这一参数来自 Pandey 与 Patra 的定义三点二十九，也是本题判定核心顶点的参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "使用弱不等式可容纳并列最大值。两点重合时比较成立，单点图满足全体顶点的比较要求。",
+      "clause": "whole-vertex-set-is-core",
+      "conclusion": "全体顶点都是核心顶点是推出顶点传递性的前件。Lean 的蕴含方向与原问题一致。",
+      "definitions": "某顶点属于核心顶点集，当且仅当其偏心子图数至少与图中任何顶点的一样大。",
+      "dependencies": "定义三点二十九规定全部最大点，问题三点三十五把核心顶点集等于全体顶点作为假设。",
+      "hypotheses": "每个顶点均为最大点。交换有序对的两个参数可得到反向比较，因此假设等价于所有偏心子图数相等。",
+      "nonvacuity": "有限非空顶点集上存在最大点。单点图进一步满足每个顶点都是最大点的假设。",
+      "quantifiers": "对每一个顶点，都将其偏心子图数与每一个顶点的偏心子图数比较，两个位置的量词均为全称。",
+      "scope_and_credit": "此假设属于原作者的问题三点三十五。同文问题三点二十七采用定义三点二十三的单点计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个顶点相等时可选恒等自同构，单点图的唯一顶点对也由恒等自同构覆盖。",
+      "clause": "vertex-transitivity",
+      "conclusion": "对任意两个顶点，存在将第一点送到第二点的宿主图自同构，这就是顶点传递性。",
+      "definitions": "同一简单图到自身的图同构是保持邻接的顶点双射。相应的像等式规定第一点被送到第二点。",
+      "dependencies": "问题三点三十五要求顶点传递。定理三点三十四的证明用自同构把给定顶点送到另一顶点来表达这项性质。",
+      "hypotheses": "结论由图的连通性以及全体顶点达到最大偏心子图数的假设推出。",
+      "nonvacuity": "连通性使顶点集非空，单点图同时给出满足假设且自同构作用传递的实例。",
+      "quantifiers": "先全称量化有序顶点对，再存在量化该对所需的自同构，所以可按顶点对选取不同的自同构。",
+      "scope_and_credit": "原作者的定理三点三十四证明顶点传递性推出全体顶点属于核心。冻结目标是第十一页单独提出的逆向问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b8b82c4ea8d6ee4565df99c0c0b3ad1caccac8d2f2b0a1a72ae9d624fff56ff",
+  "repository": "lean4human/L4H-20261212-001243-76C4-EqualEccentricSubgraphNumbersAndVertexTransitivity",
+  "reviewer_operation": "site-review-e0pTUJ2qhSwkDHBHzm9HwDoRHNUFujVb_kg5RLuvGaM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "论文第一节规定有限简单连通无向图，定义三点二十九规定实际连通子图的双点计数、对第二点取最小值及核心顶点的最大化条件。第十一页的问题三点三十五完整询问全体顶点均为核心顶点是否推出顶点传递。冻结稿与 Lean 完整覆盖这些图类条件、计数、量词和蕴含方向。定理三点三十四在第十页陈述并于第十一页证明由顶点传递推出核心等于顶点全集。同篇关于单点子图计数、块包含及诱导子图实现的独立提问均有各自的定位。",
+  "source_digest": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913",
+  "target_id": "proposition"
+}

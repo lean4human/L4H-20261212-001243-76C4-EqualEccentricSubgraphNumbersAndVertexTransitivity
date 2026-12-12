@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite, simple, connected, undirected graph.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $v,u\\in V(G)$, let $f_G(v,u)$ be the number of connected subgraphs of $G$ containing both $v$ and $u$.",
+      "id": "pair-count",
+      "lean_fragment": "let pairCount (v u : Fin n) : ℕ :=\n      Nat.card {H : G.Subgraph // H.Connected ∧ v ∈ H.verts ∧ u ∈ H.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices $v$ and $u$ may coincide. Each connected subgraph is counted with its own vertex set and edge set, including subgraphs consisting of a single vertex.",
+      "id": "diagonal-and-edge-choices",
+      "lean_fragment": "Nat.card {H : G.Subgraph // H.Connected ∧ v ∈ H.verts ∧ u ∈ H.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The eccentric subgraph number of $v$ is\n$$\n\\varepsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u).\n$$",
+      "id": "eccentric-minimum",
+      "lean_fragment": "let eccentricNumber (v : Fin n) : ℕ :=\n      sInf (Set.range (pairCount v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C(G)$ be the set of all vertices where $\\varepsilon_G$ attains its maximum. If $C(G)=V(G)$, must $G$ be vertex-transitive?",
+      "id": "whole-vertex-set-is-core",
+      "lean_fragment": "(∀ v w : Fin n, eccentricNumber w ≤ eccentricNumber v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair $v,w\\in V(G)$, must there exist an automorphism $\\sigma$ of $G$ with $\\sigma(v)=w$?",
+      "id": "vertex-transitivity",
+      "lean_fragment": "∀ v w : Fin n, ∃ σ : SimpleGraph.Iso G G, σ v = w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5bcb41b0d4abbdb1b21b4b2d58d7a971c59ed7d1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the converse for every finite simple connected graph. It counts connected subgraphs containing each pair of vertices, takes the minimum over the second vertex, and asks for an automorphism between any ordered pair when all these minima are equal.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra defined the eccentric subgraph number, proved the implication from vertex transitivity, and posed its converse in their October 2021 preprint.",
+      "motivation": "The paper shows that vertex-transitive graphs have the same eccentric subgraph number at every vertex. This question asks whether equality of that count is sufficient for vertex transitivity.",
+      "statement": "For $v,u\\in V(G)$, let $f_G(v,u)$ be the number of connected subgraphs of $G$ containing both $v$ and $u$. The eccentric subgraph number of $v$ is\n$$\n\\varepsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u).\n$$\nLet $C(G)$ be the set of all vertices where $\\varepsilon_G$ attains its maximum. If $C(G)=V(G)$, must $G$ be vertex-transitive? In other words, for every pair $v,w\\in V(G)$, must there exist an automorphism $\\sigma$ of $G$ with $\\sigma(v)=w$?",
+      "title": "Does equality of eccentric subgraph numbers imply vertex transitivity?"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖任意有限简单连通无向图。它对同时包含指定两点的连通子图计数，再对第二个顶点取最小值，并在各顶点所得最小值相等时要求任意有序顶点对之间存在所需的图自同构。",
+      "credit": "Dinesh Pandey 与 Kamal Lochan Patra 在二〇二一年十月的预印本中定义了偏心子图数，证明了顶点传递性推出这些数相等，并提出了逆向问题。",
+      "motivation": "原论文证明顶点传递图的各顶点具有相同的偏心子图数。本题询问这些数相等是否足以推出顶点传递性。",
+      "statement": "对 $v,u\\in V(G)$，记 $f_G(v,u)$ 为 $G$ 中同时包含 $v$ 和 $u$ 的连通子图数。顶点 $v$ 的偏心子图数定义为\n$$\n\\varepsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u).\n$$\n记 $C(G)$ 为偏心子图数达到最大值的全体顶点所成的集合。若 $C(G)=V(G)$，则 $G$ 是否顶点传递？也就是说，对任意 $v,w\\in V(G)$，是否都存在一个图自同构 $\\sigma$ 使 $\\sigma(v)=w$？",
+      "title": "偏心子图数相等的图是否顶点传递？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001243-76C4-EqualEccentricSubgraphNumbersAndVertexTransitivity",
+  "review_scope": {
+    "boundary_cases": "连通性蕴含顶点集非空。单点图只有一个包含该点的连通子图，最小值为一，恒等自同构满足结论。两点可以重合。",
+    "correspondence": {
+      "conclusion": "对任意有序顶点对，存在一个保持邻接关系的图自同构，把第一点送到第二点。自同构的选取可依赖这对顶点。",
+      "correspondence": "对任意有限阶数的图量化。Lean 使用带顶点和边数据的子图基数表达双点计数，用自然数下确界表达最小值，并用逐点比较表达全部顶点达到最大值。",
+      "definitions": "第十页的定义三点二十九先数包含指定两点的实际连通子图，再固定第一点对第二点取最小值，最后取全部达到最大值的顶点。",
+      "hypotheses": "图的有限、简单、连通、无向条件来自论文第一节。假设要求任意顶点的偏心子图数都至少与任何其他顶点的一样大。",
+      "reviewer": "site-review-e0pTUJ2qhSwkDHBHzm9HwDoRHNUFujVb_kg5RLuvGaM",
+      "scope": "冻结目标对应 Pandey 与 Patra 的问题三点三十五。定理三点三十四是已证的相反方向，问题三点二十七及三点三十六、三点三十七分别有独立题号。",
+      "source_statement": "第十一页的问题三点三十五询问有限简单连通无向图的核心顶点集为全体顶点时，图是否顶点传递。"
+    },
+    "dependencies": "论文第一节给出图的约定，定义三点二十九给出计数和核心顶点，定理三点三十四的证明明确保留顶点和边。冻结目标只导入 Mathlib。",
+    "domains": "任意有限顶点集均可重标号到相同阶数的有限标准顶点集。重标号保留连通性、实际子图计数及图的自同构。",
+    "nonvacuity": "整张连通图是每对顶点共同所属的子图，所以每个双点计数至少为一。偏心子图数的取值范围有限且非空，单点图满足全体顶点最大化的假设。",
+    "preparer": "site-publication-5bcb41b0d4abbdb1b21b4b2d58d7a971c59ed7d1",
+    "reviewer": "site-review-e0pTUJ2qhSwkDHBHzm9HwDoRHNUFujVb_kg5RLuvGaM",
+    "source_sha256": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913",
+    "target_digest": "010e0afbe7fd87a3f9def1d488b373d339e0983d058d18232e086a4a25a85270"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Section Three dot Three. Question Three dot Thirty-Five on page eleven and Definition Three dot Twenty-Nine on page ten.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra defined the eccentric subgraph number and posed the converse to their vertex-transitivity theorem.",
+    "revision": "5bcb41b0d4abbdb1b21b4b2d58d7a971c59ed7d1",
+    "sha256": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913"
+  },
+  "source_digest": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913",
+  "sources": {
+    "README.md": {
+      "sha256": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    let pairCount (v u : Fin n) : ℕ :=\n      Nat.card {H : G.Subgraph // H.Connected ∧ v ∈ H.verts ∧ u ∈ H.verts}\n    let eccentricNumber (v : Fin n) : ℕ :=\n      sInf (Set.range (pairCount v))\n    (∀ v w : Fin n, eccentricNumber w ≤ eccentricNumber v) →\n      ∀ v w : Fin n, ∃ σ : SimpleGraph.Iso G G, σ v = w\n",
+    "state": "preparing",
+    "target_digest": "010e0afbe7fd87a3f9def1d488b373d339e0983d058d18232e086a4a25a85270"
+  },
+  "target_id": "proposition"
+}
