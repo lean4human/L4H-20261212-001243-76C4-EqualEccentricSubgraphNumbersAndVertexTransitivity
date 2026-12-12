@@ -24,6 +24,30 @@
           "value": "本题询问有限简单连通图中各顶点的偏心子图数相等是否蕴含顶点传递性。"
         }
       },
+      "review": {
+        "boundary_cases": "连通性蕴含顶点集非空。单点图只有一个包含该点的连通子图，最小值为一，恒等自同构满足结论。两点可以重合。",
+        "correspondence": {
+          "conclusion": "对任意有序顶点对，存在一个保持邻接关系的图自同构，把第一点送到第二点。自同构的选取可依赖这对顶点。",
+          "correspondence": "对任意有限阶数的图量化。Lean 使用带顶点和边数据的子图基数表达双点计数，用自然数下确界表达最小值，并用逐点比较表达全部顶点达到最大值。",
+          "definitions": "第十页的定义三点二十九先数包含指定两点的实际连通子图，再固定第一点对第二点取最小值，最后取全部达到最大值的顶点。",
+          "hypotheses": "图的有限、简单、连通、无向条件来自论文第一节。假设要求任意顶点的偏心子图数都至少与任何其他顶点的一样大。",
+          "reviewer": "site-review-e0pTUJ2qhSwkDHBHzm9HwDoRHNUFujVb_kg5RLuvGaM",
+          "scope": "冻结目标对应 Pandey 与 Patra 的问题三点三十五。定理三点三十四是已证的相反方向，问题三点二十七及三点三十六、三点三十七分别有独立题号。",
+          "source_statement": "第十一页的问题三点三十五询问有限简单连通无向图的核心顶点集为全体顶点时，图是否顶点传递。"
+        },
+        "dependencies": "论文第一节给出图的约定，定义三点二十九给出计数和核心顶点，定理三点三十四的证明明确保留顶点和边。冻结目标只导入 Mathlib。",
+        "domains": "任意有限顶点集均可重标号到相同阶数的有限标准顶点集。重标号保留连通性、实际子图计数及图的自同构。",
+        "evidence": {
+          "audit_sha256": "6389687893c42b0cbe83ee4b0e3058b570adaba9d36f76869b803fb96dcca98f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b8b82c4ea8d6ee4565df99c0c0b3ad1caccac8d2f2b0a1a72ae9d624fff56ff"
+        },
+        "nonvacuity": "整张连通图是每对顶点共同所属的子图，所以每个双点计数至少为一。偏心子图数的取值范围有限且非空，单点图满足全体顶点最大化的假设。",
+        "preparer": "site-publication-5bcb41b0d4abbdb1b21b4b2d58d7a971c59ed7d1",
+        "reviewer": "site-review-e0pTUJ2qhSwkDHBHzm9HwDoRHNUFujVb_kg5RLuvGaM",
+        "source_sha256": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913",
+        "target_digest": "010e0afbe7fd87a3f9def1d488b373d339e0983d058d18232e086a4a25a85270"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "5bcb41b0d4abbdb1b21b4b2d58d7a971c59ed7d1",
         "sha256": "79eed347bcd068c0672474d7cb47e22a8a84fa607e594b42550ed0e75fa7f913"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "010e0afbe7fd87a3f9def1d488b373d339e0983d058d18232e086a4a25a85270"
     }
   }
